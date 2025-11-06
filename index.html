@@ -12,7 +12,7 @@
     --hole-inner:#d7f1ff;
   }
   html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#081214;display:flex;align-items:center;justify-content:center}
-  /* full background image */
+  /* full gambar background  */
   body::before{
     content:"";
     position:fixed; inset:0; z-index:-20;
@@ -62,10 +62,7 @@
 </div>
 
 <script>
-/* TapTap Sani — Moonriver (fixed)
-   - Uses provided background image (moonriver-bg.jpg)
-   - Spawning fixed: Start triggers spawning; animals fade in/out; touch-friendly
-   - Ambient audio synthesized; resumes on first interaction
+/* TapTap Sani — Moonriver 
 */
 
 const canvas = document.getElementById('game');
@@ -116,6 +113,7 @@ function drawHole(x,y,size){
   roundRect(ctx,x+12,y+18,size-24,size-24,10,true);
 }
 
+//karakter kelinci 
 function drawRabbit(cx,cy,scale=1,alpha=1){
   const s = 18 * scale;
   ctx.save(); ctx.translate(cx,cy - s*0.5); ctx.globalAlpha = alpha;
@@ -129,6 +127,7 @@ function drawRabbit(cx,cy,scale=1,alpha=1){
   ctx.globalAlpha = 1; ctx.restore();
 }
 
+//karakter tikus
 function drawMouse(cx,cy,scale=1,alpha=1){
   const s = 16 * scale;
   ctx.save(); ctx.translate(cx,cy - s*0.3); ctx.globalAlpha = alpha;
@@ -139,7 +138,7 @@ function drawMouse(cx,cy,scale=1,alpha=1){
   ctx.globalAlpha = 1; ctx.restore();
 }
 
-// hammer sprite
+// palu buat ketok
 let hammer = {x:0,y:0,active:false,frame:0};
 function drawHammer(){
   if(!hammer.active) return;
@@ -173,7 +172,7 @@ function ensureAudio(){
   ambientGain = audioCtx.createGain();
   ambientGain.gain.value = 0.05;
   ambientGain.connect(audioCtx.destination);
-  // low noise for wind
+  // low noise untuk angin
   const bufferSize = audioCtx.sampleRate * 2;
   const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -181,7 +180,7 @@ function ensureAudio(){
   const noise = audioCtx.createBufferSource(); noise.buffer = buffer; noise.loop = true;
   const filter = audioCtx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=1200;
   noise.connect(filter); filter.connect(ambientGain); noise.start();
-  // sparse chirps
+  // suara burung gitu
   function birdChirp(){ if(!ambientGain) return;
     const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
     o.type='sine'; o.frequency.value = 900 + Math.random()*600;
